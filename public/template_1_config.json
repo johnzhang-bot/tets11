@@ -1,0 +1,85 @@
+{
+    "header": {
+        "companyName": "Demo",
+        "logo": {
+            "url": "/logo.png",
+            "show": false
+        },
+        "headerLinks": [
+            {
+                "name": "Dashboard",
+                "path": "/dashboard",
+                "show": true
+            },
+            {
+                "name": "HR",
+                "path": "/hr",
+                "show": true
+            },
+            {
+                "name": "Accounting",
+                "path": "/accounting",
+                "show": true
+            },
+            {
+                "name": "IT",
+                "path": "/it",
+                "show": true
+            },
+            {
+                "name": "Corporate Legal",
+                "path": "/corporate-legal",
+                "show": true
+            }
+        ]
+    },
+    "theme": {
+        "primaryColor": "#8b5cf6",
+        "secondaryColor": "#06b6d4",
+        "backgroundColor": "#0a0a0a",
+        "cardBackground": "#1a1a1a",
+        "textColor": "#ffffff",
+        "textSecondary": "#9ca3af",
+        "borderColor": "#2a2a2a",
+        "accentPurple": "#8b5cf6",
+        "accentCyan": "#06b6d4",
+        "accentGreen": "#10b981",
+        "accentOrange": "#f59e0b",
+        "accentPink": "#ec4899",
+        "borderRadius": "12px",
+        "borderWidth": "1px",
+        "lightDarkModeToggle": false
+    },
+    "dashboard": {
+        "layout": {
+            "selected": "m1"
+        },
+        "calendar": {
+            "show": true,
+            "showUpcomingEvents": true
+        },
+        "analytics": {
+            "show": true,
+            "showAddAnalytics": true
+        },
+        "departments": {
+            "show": true,
+            "showAddDepartments": true
+        }
+    },
+    "defaultModules": [
+        {
+            "name": "authentication",
+            "basicUrl": "https://authbackend.aedify.ai",
+            "company_id": "18",
+            "testingAccount": {
+                "email": "demo@test.com",
+                "password": "PassWord123"
+            },
+            "basicUser": "https://authbackend.aedify.ai"
+        },
+        {
+            "name": "dashboard"
+        }
+    ]
+}
