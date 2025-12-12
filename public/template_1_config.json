@@ -71,7 +71,7 @@
         {
             "name": "authentication",
             "basicUrl": "https://authbackend.aedify.ai",
-            "company_id": "18",
+            "company_id": "23",
             "testingAccount": {
                 "email": "demo@test.com",
                 "password": "PassWord123"

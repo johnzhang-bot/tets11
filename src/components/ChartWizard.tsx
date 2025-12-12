@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { BarChart3, LineChart, PieChart, AreaChart, Target, UserCheck, ShoppingCart, TrendingUp, DollarSign, Gauge, FolderOpen, Link, Database, Loader2, CheckCircle2, AlertCircle } from 'lucide-react'
+import { BarChart3, LineChart, PieChart, AreaChart, Target, UserCheck, ShoppingCart, TrendingUp, DollarSign, Gauge, FolderOpen, Link, Database, CheckCircle2 } from 'lucide-react'
 import './ChartWizard.css'
 
 interface ChartConfig {
@@ -38,14 +38,19 @@ const ChartWizard = ({ onComplete, onCancel }: ChartWizardProps) => {
         title: '',
         subtitle: '',
     })
+    // TODO: Implement API configuration UI in step 4
+    // @ts-expect-error - Setters will be used when API config UI is implemented
     const [apiUrl, setApiUrl] = useState('')
+    // @ts-expect-error - Setters will be used when API config UI is implemented
     const [apiMethod, setApiMethod] = useState<'GET' | 'POST'>('GET')
+    // @ts-expect-error - Setters will be used when API config UI is implemented
     const [apiHeaders, setApiHeaders] = useState('')
+    // @ts-expect-error - Setters will be used when API config UI is implemented
     const [apiBody, setApiBody] = useState('')
-    const [isTestingApi, setIsTestingApi] = useState(false)
-    const [apiTestResult, setApiTestResult] = useState<'success' | 'error' | null>(null)
+    const [_isTestingApi, setIsTestingApi] = useState(false)
+    const [_apiTestResult, setApiTestResult] = useState<'success' | 'error' | null>(null)
     const [apiResponse, setApiResponse] = useState<any>(null)
-    const [isAnalyzing, setIsAnalyzing] = useState(false)
+    const [_isAnalyzing, setIsAnalyzing] = useState(false)
     const [analysisResult, setAnalysisResult] = useState<any>(null)
 
     // Get OpenAI API key from environment variable
@@ -84,7 +89,9 @@ const ChartWizard = ({ onComplete, onCancel }: ChartWizardProps) => {
         }
     }
 
-    const handleTestApi = async () => {
+    // TODO: Implement API test UI
+    // @ts-expect-error - Function will be used when API test UI is implemented
+    const _handleTestApi = async () => {
         setIsTestingApi(true)
         setApiTestResult(null)
 
@@ -120,7 +127,9 @@ const ChartWizard = ({ onComplete, onCancel }: ChartWizardProps) => {
         }
     }
 
-    const handleAnalyzeWithOpenAI = async () => {
+    // TODO: Implement OpenAI analysis UI
+    // @ts-expect-error - Function will be used when OpenAI analysis UI is implemented
+    const _handleAnalyzeWithOpenAI = async () => {
         if (!apiResponse) {
             alert('No API response to analyze. Please test the API connection first.')
             return

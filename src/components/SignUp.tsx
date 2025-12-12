@@ -1,4 +1,5 @@
-import { useState, FormEvent, useEffect } from 'react'
+import { useState, useEffect } from 'react'
+import type { FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import { useTheme } from '../hooks/useTheme'
@@ -58,7 +59,7 @@ const SignUp = () => {
 
         try {
             const success = await signup(email, password)
-            
+
             if (success) {
                 navigate('/dashboard', { replace: true })
             } else {
