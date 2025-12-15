@@ -1,6 +1,6 @@
 {
     "header": {
-        "companyName": "Demo",
+        "companyName": "noway",
         "logo": {
             "url": "/logo.png",
             "show": false
@@ -19,7 +19,7 @@
             {
                 "name": "Accounting",
                 "path": "/accounting",
-                "show": true
+                "show": false
             },
             {
                 "name": "IT",
@@ -29,7 +29,7 @@
             {
                 "name": "Corporate Legal",
                 "path": "/corporate-legal",
-                "show": true
+                "show": false
             }
         ]
     },
@@ -71,7 +71,7 @@
         {
             "name": "authentication",
             "basicUrl": "https://authbackend.aedify.ai",
-            "company_id": "23",
+            "company_id": "25",
             "testingAccount": {
                 "email": "demo@test.com",
                 "password": "PassWord123"
@@ -81,5 +81,23 @@
         {
             "name": "dashboard"
         }
-    ]
+    ],
+    "modulesBackend": [
+        {
+            "name": "hr",
+            "enabled": true
+        },
+        {
+            "name": "accounting",
+            "enabled": false
+        },
+        {
+            "name": "it",
+            "enabled": true
+        }
+    ],
+    "campany_database": {
+        "name": "company_database",
+        "enabled": true
+    }
 }

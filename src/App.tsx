@@ -4,6 +4,8 @@ import { useTheme } from './hooks/useTheme'
 import Login from './components/Login'
 import SignUp from './components/SignUp'
 import Dashboard from './components/Dashboard'
+import HR from './components/HR'
+import IT from './components/IT'
 import ProtectedRoute from './components/ProtectedRoute'
 import { useEffect } from 'react'
 import './App.css'
@@ -53,6 +55,22 @@ function App() {
                 element={
                   <ProtectedRoute>
                     <Dashboard />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/hr"
+                element={
+                  <ProtectedRoute>
+                    <HR />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/it"
+                element={
+                  <ProtectedRoute>
+                    <IT />
                   </ProtectedRoute>
                 }
               />

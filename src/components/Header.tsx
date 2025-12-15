@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useLocation } from 'react-router-dom'
 import { Bell, Cloudy } from 'lucide-react'
 import { type HeaderConfig } from '../config'
 import { useConfigWatcher } from '../hooks/useConfigWatcher'
@@ -14,13 +14,21 @@ import './Header.css'
  */
 const Header = () => {
     const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false)
-    const [activeTab, setActiveTab] = useState('Dashboard')
     const profileDropdownRef = useRef<HTMLDivElement>(null)
     const { config } = useConfigWatcher()
     const theme = useTheme()
     const { logout } = useAuth()
     const navigate = useNavigate()
+    const location = useLocation()
     const headerConfig: HeaderConfig | null = config?.header || null
+    
+    // Determine active tab based on current route
+    const getActiveTab = () => {
+        const path = location.pathname
+        const navItem = headerConfig?.headerLinks.find(link => link.path === path)
+        return navItem?.name || 'Dashboard'
+    }
+    const activeTab = getActiveTab()
 
     const toggleProfileMenu = () => {
         setIsProfileMenuOpen(!isProfileMenuOpen)
@@ -50,8 +58,23 @@ const Header = () => {
     }, [])
 
     const handleNavClick = (item: string) => {
-        setActiveTab(item)
-        console.log('Navigate to:', item)
+        // Find the path from config
+        const navItem = headerConfig?.headerLinks.find(link => link.name === item)
+        if (navItem?.path) {
+            navigate(navItem.path)
+        } else {
+            // Fallback navigation based on item name
+            const pathMap: Record<string, string> = {
+                'Dashboard': '/dashboard',
+                'HR': '/hr',
+                'Accounting': '/accounting',
+                'R&D': '/rd',
+                'IT': '/it',
+                'Corporate Legal': '/corporate-legal'
+            }
+            const path = pathMap[item] || '/dashboard'
+            navigate(path)
+        }
     }
 
     // Don't render until config is loaded

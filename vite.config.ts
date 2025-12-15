@@ -11,5 +11,13 @@ export default defineConfig({
       // Watch the config file for changes
       ignored: ['!**/public/template_1_config.json'],
     },
+    proxy: {
+      // Proxy API requests from the frontend dev server to the modules backend
+      // so calls like /api/hr/employees hit http://localhost:3008/api/hr/employees.
+      '/api': {
+        target: 'http://localhost:3008',
+        changeOrigin: true,
+      },
+    },
   },
 })
